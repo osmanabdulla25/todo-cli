@@ -50,4 +50,21 @@ public class Task {
     public void setPriority(Priority priority) {
         this.priority = Objects.requireNonNull(priority, "priority");
     }
+
+    /** Returns the due date, or {@code null} if the task has none. */
+    public LocalDate getDueDate() {
+        return dueDate;
+    }
+
+    public void setDueDate(LocalDate dueDate) {
+        this.dueDate = dueDate;
+    }
+
+    /**
+     * A task is overdue when it is still open and its due date is before {@code today}.
+     * Tasks without a due date are never overdue.
+     */
+    public boolean isOverdue(LocalDate today) {
+        return !done && dueDate != null && dueDate.isBefore(today);
+    }
 }
