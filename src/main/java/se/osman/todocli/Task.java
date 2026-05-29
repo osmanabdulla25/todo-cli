@@ -79,4 +79,40 @@ public class Task {
     public void markOpen() {
         this.done = false;
     }
+
+    /** Returns the tags in insertion order. The returned set is read-only. */
+    public Set<String> getTags() {
+        return Collections.unmodifiableSet(tags);
+    }
+
+    /**
+     * Adds a tag. Tags are stored in lower case without a leading {@code #},
+     * so {@code "#Home"} and {@code "home"} are the same tag.
+     */
+    public void addTag(String tag) {
+        String normalized = normalizeTag(tag);
+        if (normalized.isEmpty() || normalized.matches(".*[\\s,;].*")) {
+            throw new IllegalArgumentException("Invalid tag: '" + tag + "'");
+        }
+        tags.add(normalized);
+    }
+
+    public boolean removeTag(String tag) {
+        return tags.remove(normalizeTag(tag));
+    }
+
+    public boolean hasTag(String tag) {
+        return tag != null && tags.contains(normalizeTag(tag));
+    }
+
+    private static String normalizeTag(String tag) {
+        if (tag == null) {
+            return "";
+        }
+        String stripped = tag.strip();
+        if (stripped.startsWith("#")) {
+            stripped = stripped.substring(1);
+        }
+        return stripped.toLowerCase(Locale.ROOT);
+    }
 }
