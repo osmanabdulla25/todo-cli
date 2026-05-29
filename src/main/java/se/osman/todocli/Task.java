@@ -67,4 +67,16 @@ public class Task {
     public boolean isOverdue(LocalDate today) {
         return !done && dueDate != null && dueDate.isBefore(today);
     }
+
+    public boolean isDone() {
+        return done;
+    }
+
+    public void markDone() {
+        this.done = true;
+    }
+
+    public void markOpen() {
+        this.done = false;
+    }
 }
