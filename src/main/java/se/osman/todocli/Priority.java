@@ -21,4 +21,22 @@ public enum Priority {
     public String symbol() {
         return symbol;
     }
+
+    /**
+     * Parses a priority from user input, for example {@code "high"} or {@code "h"}.
+     *
+     * @throws IllegalArgumentException if the text is not a known priority
+     */
+    public static Priority parse(String text) {
+        if (text == null || text.isBlank()) {
+            throw new IllegalArgumentException("Priority must not be empty");
+        }
+        String normalized = text.strip().toUpperCase(Locale.ROOT);
+        for (Priority priority : values()) {
+            if (priority.name().equals(normalized) || priority.symbol.equals(normalized)) {
+                return priority;
+            }
+        }
+        throw new IllegalArgumentException("Unknown priority: " + text + " (use low, medium or high)");
+    }
 }
