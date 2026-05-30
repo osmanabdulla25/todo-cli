@@ -115,4 +115,20 @@ public class Task {
         }
         return stripped.toLowerCase(Locale.ROOT);
     }
+
+    @Override
+    public boolean equals(Object o) {
+        return o instanceof Task other && other.id == id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(id);
+    }
+
+    @Override
+    public String toString() {
+        return "Task{id=" + id + ", title='" + title + "', priority=" + priority
+                + ", due=" + dueDate + ", done=" + done + ", tags=" + tags + "}";
+    }
 }
