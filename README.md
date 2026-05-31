@@ -6,3 +6,13 @@ simple text file so they survive between sessions.
 
 I built this project to practise clean object-oriented design, parsing user
 input and writing tests without relying on a test framework.
+
+## Features
+
+- Add tasks with a title, priority (`low`, `medium`, `high`), due date and tags
+- Mark tasks as done, edit them or delete them
+- Filter the list by tag, priority or overdue status
+- Sort by id, priority or due date
+- Free-text search in titles and tags
+- Statistics: completion percentage, open tasks per priority and overdue count
+- Tasks are saved automatically to a plain text file
