@@ -55,4 +55,39 @@ public class TaskRepository {
     public int size() {
         return tasks.size();
     }
+
+    /** Writes all tasks to {@code file}, replacing its previous content. */
+    public void save(Path file) throws IOException {
+        List<String> lines = new ArrayList<>();
+        for (Task task : tasks) {
+            lines.add(toLine(task));
+        }
+        Path parent = file.toAbsolutePath().getParent();
+        if (parent != null) {
+            Files.createDirectories(parent);
+        }
+        Files.write(file, lines, StandardCharsets.UTF_8);
+    }
+
+    private static String toLine(Task task) {
+        String sep = String.valueOf(SEPARATOR);
+        return String.join(sep,
+                String.valueOf(task.getId()),
+                escape(task.getTitle()),
+                task.getPriority().name(),
+                task.getDueDate() == null ? "" : task.getDueDate().toString(),
+                String.valueOf(task.isDone()),
+                String.join(",", task.getTags()));
+    }
+
+    private static String escape(String text) {
+        StringBuilder sb = new StringBuilder();
+        for (char c : text.toCharArray()) {
+            if (c == SEPARATOR || c == ESCAPE) {
+                sb.append(ESCAPE);
+            }
+            sb.append(c);
+        }
+        return sb.toString();
+    }
 }
