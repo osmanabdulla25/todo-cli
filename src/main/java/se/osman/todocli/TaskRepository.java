@@ -90,4 +90,68 @@ public class TaskRepository {
         }
         return sb.toString();
     }
+
+    /**
+     * Replaces the in-memory tasks with the content of {@code file}.
+     * A missing file is treated as an empty task list.
+     *
+     * @throws IOException if the file cannot be read or contains a malformed line
+     */
+    public void load(Path file) throws IOException {
+        tasks.clear();
+        nextId = 1;
+        if (!Files.exists(file)) {
+            return;
+        }
+        List<String> lines = Files.readAllLines(file, StandardCharsets.UTF_8);
+        for (int i = 0; i < lines.size(); i++) {
+            if (!lines.get(i).isBlank()) {
+                add(fromLine(lines.get(i), i + 1));
+            }
+        }
+    }
+
+    private static Task fromLine(String line, int lineNumber) throws IOException {
+        List<String> fields = split(line);
+        if (fields.size() != FIELD_COUNT) {
+            throw new IOException("Malformed line " + lineNumber + ": expected "
+                    + FIELD_COUNT + " fields but found " + fields.size());
+        }
+        try {
+            Task task = new Task(Integer.parseInt(fields.get(0)), fields.get(1), Priority.valueOf(fields.get(2)));
+            if (!fields.get(3).isEmpty()) {
+                task.setDueDate(LocalDate.parse(fields.get(3)));
+            }
+            if (Boolean.parseBoolean(fields.get(4))) {
+                task.markDone();
+            }
+            for (String tag : fields.get(5).split(",")) {
+                if (!tag.isBlank()) {
+                    task.addTag(tag);
+                }
+            }
+            return task;
+        } catch (RuntimeException e) {
+            throw new IOException("Malformed line " + lineNumber + ": " + e.getMessage(), e);
+        }
+    }
+
+    /** Splits a line on unescaped separators and removes the escape characters. */
+    private static List<String> split(String line) {
+        List<String> fields = new ArrayList<>();
+        StringBuilder current = new StringBuilder();
+        for (int i = 0; i < line.length(); i++) {
+            char c = line.charAt(i);
+            if (c == ESCAPE && i + 1 < line.length()) {
+                current.append(line.charAt(++i));
+            } else if (c == SEPARATOR) {
+                fields.add(current.toString());
+                current.setLength(0);
+            } else {
+                current.append(c);
+            }
+        }
+        fields.add(current.toString());
+        return fields;
+    }
 }
