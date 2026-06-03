@@ -30,4 +30,26 @@ public class TaskService {
     public LocalDate today() {
         return LocalDate.now(clock);
     }
+
+    /**
+     * Creates and stores a new task.
+     *
+     * @param priority the priority, or {@code null} for {@link Priority#MEDIUM}
+     * @param dueDate  the due date, or {@code null} for none
+     * @param tags     tags to attach, may be empty
+     */
+    public Task add(String title, Priority priority, LocalDate dueDate, Collection<String> tags) {
+        if (title == null || title.isBlank()) {
+            throw new IllegalArgumentException("Title must not be empty");
+        }
+        Task task = new Task(repository.nextId(), title, priority == null ? Priority.MEDIUM : priority);
+        task.setDueDate(dueDate);
+        tags.forEach(task::addTag);
+        repository.add(task);
+        return task;
+    }
+
+    public List<Task> getAll() {
+        return repository.findAll();
+    }
 }
