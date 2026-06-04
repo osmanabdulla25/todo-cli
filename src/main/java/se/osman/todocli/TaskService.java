@@ -52,4 +52,20 @@ public class TaskService {
     public List<Task> getAll() {
         return repository.findAll();
     }
+
+    public Task complete(int id) {
+        Task task = require(id);
+        task.markDone();
+        return task;
+    }
+
+    public void delete(int id) {
+        if (!repository.remove(id)) {
+            throw new TaskNotFoundException(id);
+        }
+    }
+
+    private Task require(int id) {
+        return repository.findById(id).orElseThrow(() -> new TaskNotFoundException(id));
+    }
 }
