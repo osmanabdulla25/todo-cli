@@ -68,4 +68,19 @@ public class TaskService {
     private Task require(int id) {
         return repository.findById(id).orElseThrow(() -> new TaskNotFoundException(id));
     }
+
+    /** Updates the given fields of a task. {@code null} arguments leave the field unchanged. */
+    public Task edit(int id, String newTitle, Priority newPriority, LocalDate newDueDate) {
+        Task task = require(id);
+        if (newTitle != null) {
+            task.setTitle(newTitle);
+        }
+        if (newPriority != null) {
+            task.setPriority(newPriority);
+        }
+        if (newDueDate != null) {
+            task.setDueDate(newDueDate);
+        }
+        return task;
+    }
 }
