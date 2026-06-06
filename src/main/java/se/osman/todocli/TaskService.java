@@ -83,4 +83,16 @@ public class TaskService {
         }
         return task;
     }
+
+    public List<Task> filterByTag(String tag) {
+        return filter(task -> task.hasTag(tag));
+    }
+
+    public List<Task> filterByPriority(Priority priority) {
+        return filter(task -> task.getPriority() == priority);
+    }
+
+    private List<Task> filter(Predicate<Task> predicate) {
+        return repository.findAll().stream().filter(predicate).toList();
+    }
 }
