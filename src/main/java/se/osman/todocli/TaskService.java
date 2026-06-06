@@ -95,4 +95,19 @@ public class TaskService {
     private List<Task> filter(Predicate<Task> predicate) {
         return repository.findAll().stream().filter(predicate).toList();
     }
+
+    public List<Task> overdue() {
+        LocalDate today = today();
+        return filter(task -> task.isOverdue(today));
+    }
+
+    /** Case-insensitive search in task titles and tags. */
+    public List<Task> search(String query) {
+        String needle = query == null ? "" : query.strip().toLowerCase(Locale.ROOT);
+        if (needle.isEmpty()) {
+            return List.of();
+        }
+        return filter(task -> task.getTitle().toLowerCase(Locale.ROOT).contains(needle)
+                || task.getTags().stream().anyMatch(tag -> tag.contains(needle)));
+    }
 }
