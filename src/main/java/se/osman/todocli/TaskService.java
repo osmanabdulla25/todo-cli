@@ -110,4 +110,32 @@ public class TaskService {
         return filter(task -> task.getTitle().toLowerCase(Locale.ROOT).contains(needle)
                 || task.getTags().stream().anyMatch(tag -> tag.contains(needle)));
     }
+
+    /** Available sort orders for task lists. */
+    public enum SortKey {
+        ID, PRIORITY, DUE;
+
+        public static SortKey parse(String text) {
+            try {
+                return valueOf(text.strip().toUpperCase(Locale.ROOT));
+            } catch (IllegalArgumentException e) {
+                throw new IllegalArgumentException("Unknown sort key: " + text + " (use id, priority or due)");
+            }
+        }
+    }
+
+    /**
+     * Returns the tasks sorted by the given key. Ties are broken by id, and tasks
+     * without a due date are placed last when sorting by due date.
+     */
+    public List<Task> sort(Collection<Task> tasks, SortKey key) {
+        Comparator<Task> byId = Comparator.comparingInt(Task::getId);
+        Comparator<Task> comparator = switch (key) {
+            case ID -> byId;
+            case PRIORITY -> Comparator.comparing(Task::getPriority).reversed().thenComparing(byId);
+            case DUE -> Comparator.comparing(Task::getDueDate, Comparator.nullsLast(Comparator.naturalOrder()))
+                    .thenComparing(byId);
+        };
+        return tasks.stream().sorted(comparator).toList();
+    }
 }
