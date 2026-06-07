@@ -138,4 +138,11 @@ public class TaskService {
         };
         return tasks.stream().sorted(comparator).toList();
     }
+
+    /** Removes all completed tasks and returns how many were removed. */
+    public int clearCompleted() {
+        List<Task> completed = filter(Task::isDone);
+        completed.forEach(task -> repository.remove(task.getId()));
+        return completed.size();
+    }
 }
