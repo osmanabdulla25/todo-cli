@@ -17,4 +17,9 @@ class TaskTest {
         assertEquals(null, task.getDueDate());
         assertTrue(task.getTags().isEmpty(), "new task should have no tags");
     }
+
+    static void blankTitleIsRejected() {
+        assertThrows(IllegalArgumentException.class, () -> new Task(1, "   ", Priority.LOW));
+        assertThrows(IllegalArgumentException.class, () -> new Task(0, "Valid", Priority.LOW));
+    }
 }
