@@ -22,4 +22,16 @@ class TaskTest {
         assertThrows(IllegalArgumentException.class, () -> new Task(1, "   ", Priority.LOW));
         assertThrows(IllegalArgumentException.class, () -> new Task(0, "Valid", Priority.LOW));
     }
+
+    static void overdueOnlyWhenOpenAndPastDue() {
+        LocalDate today = LocalDate.of(2026, 6, 1);
+        Task task = new Task(1, "Pay rent", Priority.MEDIUM);
+        assertFalse(task.isOverdue(today), "no due date means not overdue");
+        task.setDueDate(today);
+        assertFalse(task.isOverdue(today), "due today is not overdue");
+        task.setDueDate(today.minusDays(1));
+        assertTrue(task.isOverdue(today), "due yesterday should be overdue");
+        task.markDone();
+        assertFalse(task.isOverdue(today), "completed task is never overdue");
+    }
 }
