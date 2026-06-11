@@ -43,4 +43,12 @@ class TaskTest {
         assertTrue(task.hasTag("FAMILY"), "tag lookup should ignore case");
         assertThrows(IllegalArgumentException.class, () -> task.addTag("two words"));
     }
+
+    static void run() {
+        System.out.println("TaskTest");
+        TestRunner.check("new task defaults", TaskTest::newTaskIsOpenWithoutDueDateOrTags);
+        TestRunner.check("blank title is rejected", TaskTest::blankTitleIsRejected);
+        TestRunner.check("overdue logic", TaskTest::overdueOnlyWhenOpenAndPastDue);
+        TestRunner.check("tags are normalized", TaskTest::tagsAreNormalized);
+    }
 }
