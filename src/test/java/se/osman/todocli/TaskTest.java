@@ -34,4 +34,13 @@ class TaskTest {
         task.markDone();
         assertFalse(task.isOverdue(today), "completed task is never overdue");
     }
+
+    static void tagsAreNormalized() {
+        Task task = new Task(1, "Call mom", Priority.LOW);
+        task.addTag("#Family");
+        task.addTag("family");
+        assertEquals(1, task.getTags().size());
+        assertTrue(task.hasTag("FAMILY"), "tag lookup should ignore case");
+        assertThrows(IllegalArgumentException.class, () -> task.addTag("two words"));
+    }
 }
