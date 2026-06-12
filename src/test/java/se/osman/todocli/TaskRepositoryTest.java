@@ -36,4 +36,17 @@ class TaskRepositoryTest {
             Files.deleteIfExists(file);
         }
     }
+
+    static void nextIdContinuesAfterLoadedTasks() throws IOException {
+        Path file = Files.createTempFile("todo-test", ".txt");
+        try {
+            Files.writeString(file, "7;Old task;LOW;;false;\n");
+            TaskRepository repository = new TaskRepository();
+            repository.load(file);
+            assertEquals(1, repository.size());
+            assertEquals(8, repository.nextId());
+        } finally {
+            Files.deleteIfExists(file);
+        }
+    }
 }
