@@ -49,4 +49,14 @@ class TaskRepositoryTest {
             Files.deleteIfExists(file);
         }
     }
+
+    static void malformedLineFailsToLoad() throws IOException {
+        Path file = Files.createTempFile("todo-test", ".txt");
+        try {
+            Files.writeString(file, "1;Missing fields\n");
+            assertThrows(IOException.class, () -> new TaskRepository().load(file));
+        } finally {
+            Files.deleteIfExists(file);
+        }
+    }
 }
