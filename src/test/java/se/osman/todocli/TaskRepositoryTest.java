@@ -59,4 +59,11 @@ class TaskRepositoryTest {
             Files.deleteIfExists(file);
         }
     }
+
+    static void run() {
+        System.out.println("TaskRepositoryTest");
+        TestRunner.check("save and load round trip", TaskRepositoryTest::saveAndLoadRoundTrip);
+        TestRunner.check("next id continues after load", TaskRepositoryTest::nextIdContinuesAfterLoadedTasks);
+        TestRunner.check("malformed line fails", TaskRepositoryTest::malformedLineFailsToLoad);
+    }
 }
