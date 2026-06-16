@@ -20,4 +20,17 @@ public class StatsCalculator {
             return total == 0 ? 0.0 : completed * 100.0 / total;
         }
     }
+
+    public Stats calculate(List<Task> tasks, LocalDate today) {
+        int completed = 0;
+        int overdue = 0;
+        for (Task task : tasks) {
+            if (task.isDone()) {
+                completed++;
+            } else if (task.isOverdue(today)) {
+                overdue++;
+            }
+        }
+        return new Stats(tasks.size(), completed, overdue);
+    }
 }
