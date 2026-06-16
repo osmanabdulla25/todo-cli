@@ -33,4 +33,18 @@ public class StatsCalculator {
         }
         return new Stats(tasks.size(), completed, overdue);
     }
+
+    /** Counts open tasks per priority. Every priority is present in the result, possibly with 0. */
+    public Map<Priority, Integer> openByPriority(List<Task> tasks) {
+        Map<Priority, Integer> counts = new EnumMap<>(Priority.class);
+        for (Priority priority : Priority.values()) {
+            counts.put(priority, 0);
+        }
+        for (Task task : tasks) {
+            if (!task.isDone()) {
+                counts.merge(task.getPriority(), 1, Integer::sum);
+            }
+        }
+        return counts;
+    }
 }
