@@ -15,4 +15,25 @@ public record Command(String name, List<String> args, Map<String, String> option
         options = Map.copyOf(options);
         tags = List.copyOf(tags);
     }
+
+    public Optional<String> option(String key) {
+        return Optional.ofNullable(options.get(key));
+    }
+
+    public boolean hasOption(String key) {
+        return options.containsKey(key);
+    }
+
+    /** Returns positional argument {@code index}, or fails with a message naming what is missing. */
+    public String arg(int index, String description) {
+        if (index >= args.size()) {
+            throw new CommandParseException("Missing " + description + " for '" + name + "'");
+        }
+        return args.get(index);
+    }
+
+    /** All positional arguments joined with spaces, useful for free text such as titles. */
+    public String argsAsText() {
+        return String.join(" ", args);
+    }
 }
