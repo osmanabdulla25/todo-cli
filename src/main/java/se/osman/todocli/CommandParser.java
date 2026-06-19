@@ -55,4 +55,44 @@ public class CommandParser {
         }
         return tokens;
     }
+
+    /**
+     * Parses a full input line. The first token is the command name; tokens starting
+     * with {@code --} are options and everything else is a positional argument.
+     */
+    public Command parse(String line) {
+        List<String> tokens = tokenize(line == null ? "" : line);
+        if (tokens.isEmpty()) {
+            throw new CommandParseException("Empty command");
+        }
+        String name = tokens.get(0).toLowerCase(Locale.ROOT);
+        List<String> args = new ArrayList<>();
+        Map<String, String> options = new HashMap<>();
+        List<String> tags = new ArrayList<>();
+
+        for (int i = 1; i < tokens.size(); i++) {
+            String token = tokens.get(i);
+            if (!token.startsWith("--") || token.length() == 2) {
+                args.add(token);
+                continue;
+            }
+            String key = token.substring(2).toLowerCase(Locale.ROOT);
+            if (FLAG_OPTIONS.contains(key)) {
+                options.put(key, "true");
+            } else if (key.equals(TAG_OPTION) || VALUE_OPTIONS.contains(key)) {
+                if (i + 1 >= tokens.size()) {
+                    throw new CommandParseException("Option --" + key + " needs a value");
+                }
+                String value = tokens.get(++i);
+                if (key.equals(TAG_OPTION)) {
+                    tags.add(value);
+                } else {
+                    options.put(key, value);
+                }
+            } else {
+                throw new CommandParseException("Unknown option --" + key);
+            }
+        }
+        return new Command(name, args, options, tags);
+    }
 }
