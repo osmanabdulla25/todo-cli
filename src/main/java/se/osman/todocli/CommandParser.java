@@ -95,4 +95,13 @@ public class CommandParser {
         }
         return new Command(name, args, options, tags);
     }
+
+    /** Parses an ISO date ({@code YYYY-MM-DD}). */
+    public static LocalDate parseDate(String text) {
+        try {
+            return LocalDate.parse(text.strip());
+        } catch (DateTimeParseException e) {
+            throw new CommandParseException("Invalid date '" + text + "', expected YYYY-MM-DD");
+        }
+    }
 }
