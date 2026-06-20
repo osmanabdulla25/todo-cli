@@ -104,4 +104,17 @@ public class CommandParser {
             throw new CommandParseException("Invalid date '" + text + "', expected YYYY-MM-DD");
         }
     }
+
+    /** Parses a positive task id. */
+    public static int parseId(String text) {
+        try {
+            int id = Integer.parseInt(text.strip());
+            if (id <= 0) {
+                throw new CommandParseException("Task id must be positive: " + text);
+            }
+            return id;
+        } catch (NumberFormatException e) {
+            throw new CommandParseException("Not a valid task id: '" + text + "'");
+        }
+    }
 }
