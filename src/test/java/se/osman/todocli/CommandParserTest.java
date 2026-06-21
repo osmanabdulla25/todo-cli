@@ -25,4 +25,11 @@ class CommandParserTest {
         assertEquals(List.of("home", "shop"), command.tags());
         assertTrue(PARSER.parse("list --overdue").hasOption("overdue"), "flag should be recorded");
     }
+
+    static void invalidInputIsRejected() {
+        assertThrows(CommandParseException.class, () -> PARSER.parse("add \"Buy milk"));
+        assertThrows(CommandParseException.class, () -> PARSER.parse("   "));
+        assertThrows(CommandParseException.class, () -> PARSER.parse("add x --priority"));
+        assertThrows(CommandParseException.class, () -> PARSER.parse("add x --colour red"));
+    }
 }
