@@ -15,4 +15,14 @@ class CommandParserTest {
                 PARSER.tokenize("  add \"Buy milk\"   --tag home "));
         assertEquals(List.of("add", ""), PARSER.tokenize("add \"\""));
     }
+
+    static void parseCollectsArgsOptionsAndTags() {
+        Command command = PARSER.parse("ADD \"Buy milk\" --priority high --due 2026-06-10 --tag home --tag shop");
+        assertEquals("add", command.name());
+        assertEquals("Buy milk", command.argsAsText());
+        assertEquals("high", command.option("priority").orElseThrow());
+        assertEquals("2026-06-10", command.option("due").orElseThrow());
+        assertEquals(List.of("home", "shop"), command.tags());
+        assertTrue(PARSER.parse("list --overdue").hasOption("overdue"), "flag should be recorded");
+    }
 }
