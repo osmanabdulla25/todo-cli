@@ -40,4 +40,12 @@ class CommandParserTest {
         assertThrows(CommandParseException.class, () -> CommandParser.parseId("abc"));
         assertThrows(CommandParseException.class, () -> CommandParser.parseId("0"));
     }
+
+    static void run() {
+        System.out.println("CommandParserTest");
+        TestRunner.check("tokenize keeps quoted text", CommandParserTest::tokenizeKeepsQuotedText);
+        TestRunner.check("parse args, options and tags", CommandParserTest::parseCollectsArgsOptionsAndTags);
+        TestRunner.check("invalid input is rejected", CommandParserTest::invalidInputIsRejected);
+        TestRunner.check("parse dates and ids", CommandParserTest::parsesDatesAndIds);
+    }
 }
