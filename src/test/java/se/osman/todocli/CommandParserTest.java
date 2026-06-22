@@ -32,4 +32,12 @@ class CommandParserTest {
         assertThrows(CommandParseException.class, () -> PARSER.parse("add x --priority"));
         assertThrows(CommandParseException.class, () -> PARSER.parse("add x --colour red"));
     }
+
+    static void parsesDatesAndIds() {
+        assertEquals(LocalDate.of(2026, 6, 10), CommandParser.parseDate("2026-06-10"));
+        assertEquals(3, CommandParser.parseId(" 3 "));
+        assertThrows(CommandParseException.class, () -> CommandParser.parseDate("10/06/2026"));
+        assertThrows(CommandParseException.class, () -> CommandParser.parseId("abc"));
+        assertThrows(CommandParseException.class, () -> CommandParser.parseId("0"));
+    }
 }
