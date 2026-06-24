@@ -29,4 +29,28 @@ public class ConsoleUi {
         this.dataFile = dataFile;
         this.out = out;
     }
+
+    /** Formats a task as one line, e.g. {@code "  3 [x] H  Buy milk (due 2026-06-10) #home"}. */
+    String format(Task task) {
+        StringBuilder sb = new StringBuilder(String.format("%3d [%s] %s  %s",
+                task.getId(), task.isDone() ? "x" : " ", task.getPriority().symbol(), task.getTitle()));
+        if (task.getDueDate() != null) {
+            sb.append(" (due ").append(task.getDueDate()).append(')');
+            if (task.isOverdue(service.today())) {
+                sb.append(" OVERDUE");
+            }
+        }
+        for (String tag : task.getTags()) {
+            sb.append(" #").append(tag);
+        }
+        return sb.toString();
+    }
+
+    private void printTasks(List<Task> tasks) {
+        if (tasks.isEmpty()) {
+            out.println("No tasks.");
+            return;
+        }
+        tasks.forEach(task -> out.println(format(task)));
+    }
 }
