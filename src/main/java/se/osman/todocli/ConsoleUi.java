@@ -53,4 +53,29 @@ public class ConsoleUi {
         }
         tasks.forEach(task -> out.println(format(task)));
     }
+
+    private void handleAdd(Command command) {
+        String title = command.argsAsText();
+        if (title.isBlank()) {
+            throw new CommandParseException("Missing title, e.g. add \"Buy milk\"");
+        }
+        Priority priority = command.option("priority").map(Priority::parse).orElse(Priority.MEDIUM);
+        LocalDate due = command.option("due").map(CommandParser::parseDate).orElse(null);
+        Task task = service.add(title, priority, due, command.tags());
+        out.println("Added task " + task.getId() + ": " + task.getTitle());
+    }
+
+    private void handleList(Command command) {
+        List<Task> tasks = new ArrayList<>(command.hasOption("overdue") ? service.overdue() : service.getAll());
+        for (String tag : command.tags()) {
+            tasks.retainAll(service.filterByTag(tag));
+        }
+        if (command.hasOption("priority")) {
+            tasks.retainAll(service.filterByPriority(Priority.parse(command.option("priority").get())));
+        }
+        TaskService.SortKey key = command.option("sort")
+                .map(TaskService.SortKey::parse)
+                .orElse(TaskService.SortKey.ID);
+        printTasks(service.sort(tasks, key));
+    }
 }
