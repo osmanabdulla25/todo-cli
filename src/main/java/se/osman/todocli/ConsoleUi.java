@@ -78,4 +78,26 @@ public class ConsoleUi {
                 .orElse(TaskService.SortKey.ID);
         printTasks(service.sort(tasks, key));
     }
+
+    private void handleDone(Command command) {
+        Task task = service.complete(CommandParser.parseId(command.arg(0, "task id")));
+        out.println("Completed task " + task.getId() + ": " + task.getTitle());
+    }
+
+    private void handleDelete(Command command) {
+        int id = CommandParser.parseId(command.arg(0, "task id"));
+        service.delete(id);
+        out.println("Deleted task " + id);
+    }
+
+    private void handleEdit(Command command) {
+        int id = CommandParser.parseId(command.arg(0, "task id"));
+        String title = command.option("title").orElse(null);
+        Priority priority = command.option("priority").map(Priority::parse).orElse(null);
+        LocalDate due = command.option("due").map(CommandParser::parseDate).orElse(null);
+        if (title == null && priority == null && due == null) {
+            throw new CommandParseException("Nothing to edit, use --title, --priority or --due");
+        }
+        out.println("Updated: " + format(service.edit(id, title, priority, due)).strip());
+    }
 }
