@@ -140,4 +140,36 @@ public class ConsoleUi {
                   help
                   quit""");
     }
+
+    /**
+     * Executes a single input line. Errors are printed rather than thrown.
+     *
+     * @return {@code false} if the user asked to quit, otherwise {@code true}
+     */
+    public boolean execute(String line) {
+        if (line == null || line.isBlank()) {
+            return true;
+        }
+        try {
+            Command command = parser.parse(line);
+            switch (command.name()) {
+                case "add" -> handleAdd(command);
+                case "list", "ls" -> handleList(command);
+                case "done" -> handleDone(command);
+                case "edit" -> handleEdit(command);
+                case "delete", "rm" -> handleDelete(command);
+                case "search" -> handleSearch(command);
+                case "stats" -> handleStats();
+                case "clear" -> handleClear();
+                case "help" -> printHelp();
+                case "quit", "exit" -> {
+                    return false;
+                }
+                default -> out.println("Unknown command '" + command.name() + "'. Type 'help' for a list of commands.");
+            }
+        } catch (CommandParseException | TaskNotFoundException | IllegalArgumentException e) {
+            out.println("Error: " + e.getMessage());
+        }
+        return true;
+    }
 }
