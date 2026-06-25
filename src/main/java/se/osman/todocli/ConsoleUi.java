@@ -100,4 +100,44 @@ public class ConsoleUi {
         }
         out.println("Updated: " + format(service.edit(id, title, priority, due)).strip());
     }
+
+    private void handleSearch(Command command) {
+        String query = command.argsAsText();
+        if (query.isBlank()) {
+            throw new CommandParseException("Missing search text");
+        }
+        printTasks(service.search(query));
+    }
+
+    private void handleStats() {
+        List<Task> tasks = service.getAll();
+        StatsCalculator.Stats stats = statsCalculator.calculate(tasks, service.today());
+        out.println("Total:     " + stats.total());
+        out.printf(Locale.ROOT, "Completed: %d (%.0f%%)%n", stats.completed(), stats.completedPercent());
+        out.println("Open:      " + stats.open());
+        out.println("Overdue:   " + stats.overdue());
+        Map<Priority, Integer> byPriority = statsCalculator.openByPriority(tasks);
+        out.println("Open by priority: " + byPriority.entrySet().stream()
+                .map(e -> e.getKey() + "=" + e.getValue())
+                .collect(Collectors.joining(", ")));
+    }
+
+    private void handleClear() {
+        out.println("Removed " + service.clearCompleted() + " completed task(s)");
+    }
+
+    private void printHelp() {
+        out.println("""
+                Commands:
+                  add <title> [--priority low|medium|high] [--due YYYY-MM-DD] [--tag t]...
+                  list [--tag t] [--priority p] [--overdue] [--sort id|priority|due]
+                  done <id>
+                  edit <id> [--title t] [--priority p] [--due YYYY-MM-DD]
+                  delete <id>
+                  search <text>
+                  clear
+                  stats
+                  help
+                  quit""");
+    }
 }
