@@ -172,4 +172,32 @@ public class ConsoleUi {
         }
         return true;
     }
+
+    /** Saves all tasks to the data file and reports, but does not throw, on failure. */
+    public void save() {
+        try {
+            repository.save(dataFile);
+        } catch (IOException e) {
+            out.println("Warning: could not save tasks to " + dataFile + ": " + e.getMessage());
+        }
+    }
+
+    /** Runs the interactive read-eval-print loop until the user quits or input ends. */
+    public void run(BufferedReader in) throws IOException {
+        out.println("todo-cli - type 'help' to see the available commands");
+        while (true) {
+            out.print("> ");
+            out.flush();
+            String line = in.readLine();
+            if (line == null) {
+                break;
+            }
+            boolean keepGoing = execute(line);
+            save();
+            if (!keepGoing) {
+                break;
+            }
+        }
+        out.println("Bye!");
+    }
 }
