@@ -16,3 +16,26 @@ input and writing tests without relying on a test framework.
 - Free-text search in titles and tags
 - Statistics: completion percentage, open tasks per priority and overdue count
 - Tasks are saved automatically to a plain text file
+
+## Building and running
+
+You need JDK 21 or newer. From the project root:
+
+```bash
+javac -d out $(find src/main/java -name "*.java")
+java -cp out se.osman.todocli.TodoApp
+```
+
+Without arguments the program starts an interactive session. You can also run
+a single command directly:
+
+```bash
+java -cp out se.osman.todocli.TodoApp list --overdue
+```
+
+Tasks are stored in `todo.txt` in the current directory. Use the system
+property `todo.file` to choose another location:
+
+```bash
+java -Dtodo.file=/home/me/tasks.txt -cp out se.osman.todocli.TodoApp
+```
