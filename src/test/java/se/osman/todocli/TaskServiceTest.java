@@ -42,4 +42,16 @@ class TaskServiceTest {
         assertThrows(TaskNotFoundException.class, () -> service.delete(42));
         assertThrows(TaskNotFoundException.class, () -> service.complete(42));
     }
+
+    static void filtersByTagPriorityAndOverdue() {
+        TaskService service = newService();
+        service.add("Buy milk", Priority.HIGH, TODAY.minusDays(2), List.of("home"));
+        service.add("Write essay", Priority.MEDIUM, TODAY.plusDays(3), List.of("school"));
+        service.add("Fix bike", Priority.HIGH, null, List.of("home"));
+        assertEquals(List.of(1, 3), ids(service.filterByTag("home")));
+        assertEquals(List.of(1, 3), ids(service.filterByPriority(Priority.HIGH)));
+        assertEquals(List.of(1), ids(service.overdue()));
+        assertEquals(List.of(2), ids(service.search("ESSAY")));
+        assertEquals(List.of(1, 3), ids(service.search("hom")));
+    }
 }
