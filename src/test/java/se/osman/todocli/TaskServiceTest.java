@@ -31,4 +31,15 @@ class TaskServiceTest {
         assertEquals(Priority.MEDIUM, first.getPriority());
         assertEquals(2, service.getAll().size());
     }
+
+    static void completeAndDeleteTasks() {
+        TaskService service = newService();
+        Task task = service.add("Laundry", Priority.LOW, null, List.of());
+        service.complete(task.getId());
+        assertTrue(task.isDone(), "task should be completed");
+        service.delete(task.getId());
+        assertTrue(service.getAll().isEmpty(), "task should be deleted");
+        assertThrows(TaskNotFoundException.class, () -> service.delete(42));
+        assertThrows(TaskNotFoundException.class, () -> service.complete(42));
+    }
 }
