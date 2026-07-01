@@ -54,4 +54,13 @@ class TaskServiceTest {
         assertEquals(List.of(2), ids(service.search("ESSAY")));
         assertEquals(List.of(1, 3), ids(service.search("hom")));
     }
+
+    static void sortsByPriorityAndDueDate() {
+        TaskService service = newService();
+        service.add("Low", Priority.LOW, TODAY.plusDays(1), List.of());
+        service.add("High", Priority.HIGH, null, List.of());
+        service.add("Medium", Priority.MEDIUM, TODAY, List.of());
+        assertEquals(List.of(2, 3, 1), ids(service.sort(service.getAll(), TaskService.SortKey.PRIORITY)));
+        assertEquals(List.of(3, 1, 2), ids(service.sort(service.getAll(), TaskService.SortKey.DUE)));
+    }
 }
