@@ -63,4 +63,18 @@ class TaskServiceTest {
         assertEquals(List.of(2, 3, 1), ids(service.sort(service.getAll(), TaskService.SortKey.PRIORITY)));
         assertEquals(List.of(3, 1, 2), ids(service.sort(service.getAll(), TaskService.SortKey.DUE)));
     }
+
+    static void editChangesOnlyGivenFieldsAndClearRemovesDone() {
+        TaskService service = newService();
+        Task task = service.add("Draft", Priority.LOW, TODAY, List.of());
+        service.edit(task.getId(), null, Priority.HIGH, null);
+        assertEquals("Draft", task.getTitle());
+        assertEquals(Priority.HIGH, task.getPriority());
+        assertEquals(TODAY, task.getDueDate());
+
+        service.add("Other", null, null, List.of());
+        service.complete(task.getId());
+        assertEquals(1, service.clearCompleted());
+        assertEquals(List.of(2), ids(service.getAll()));
+    }
 }
