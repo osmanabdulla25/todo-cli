@@ -77,4 +77,13 @@ class TaskServiceTest {
         assertEquals(1, service.clearCompleted());
         assertEquals(List.of(2), ids(service.getAll()));
     }
+
+    static void run() {
+        System.out.println("TaskServiceTest");
+        TestRunner.check("add assigns increasing ids", TaskServiceTest::addAssignsIncreasingIds);
+        TestRunner.check("complete and delete", TaskServiceTest::completeAndDeleteTasks);
+        TestRunner.check("filter by tag, priority and overdue", TaskServiceTest::filtersByTagPriorityAndOverdue);
+        TestRunner.check("sort by priority and due date", TaskServiceTest::sortsByPriorityAndDueDate);
+        TestRunner.check("edit and clear completed", TaskServiceTest::editChangesOnlyGivenFieldsAndClearRemovesDone);
+    }
 }
