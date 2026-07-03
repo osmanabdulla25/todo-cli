@@ -29,4 +29,10 @@ class StatsCalculatorTest {
         assertEquals(Map.of(Priority.LOW, 0, Priority.MEDIUM, 1, Priority.HIGH, 2),
                 CALCULATOR.openByPriority(tasks));
     }
+
+    static void emptyListGivesZeroPercent() {
+        StatsCalculator.Stats stats = CALCULATOR.calculate(List.of(), TODAY);
+        assertEquals(0, stats.total());
+        assertEquals(0.0, stats.completedPercent());
+    }
 }
