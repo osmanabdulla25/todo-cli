@@ -35,4 +35,10 @@ class StatsCalculatorTest {
         assertEquals(0, stats.total());
         assertEquals(0.0, stats.completedPercent());
     }
+
+    static void run() {
+        System.out.println("StatsCalculatorTest");
+        TestRunner.check("completed and overdue counts", StatsCalculatorTest::calculatesCompletedAndOverdue);
+        TestRunner.check("empty list gives zero percent", StatsCalculatorTest::emptyListGivesZeroPercent);
+    }
 }
