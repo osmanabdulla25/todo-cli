@@ -22,4 +22,19 @@ public final class TestRunner {
             System.out.println("  FAIL " + name + " - " + e.getMessage());
         }
     }
+
+    public static void main(String[] args) {
+        TaskTest.run();
+        TaskRepositoryTest.run();
+        TaskServiceTest.run();
+        CommandParserTest.run();
+        StatsCalculatorTest.run();
+
+        System.out.println();
+        System.out.printf("%d passed, %d failed%n", passed, failures.size());
+        if (!failures.isEmpty()) {
+            failures.forEach(failure -> System.out.println("  " + failure));
+            System.exit(1);
+        }
+    }
 }
