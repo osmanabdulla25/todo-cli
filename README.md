@@ -77,3 +77,31 @@ Bye!
 | `clear` | Remove all completed tasks |
 | `stats` | Show statistics |
 | `help` / `quit` | Show help / exit |
+
+## Tests
+
+The tests use a small hand-written `Assert` class instead of JUnit. Compile
+the main and test sources together and run the `TestRunner`:
+
+```bash
+javac -d out $(find src -name "*.java")
+java -cp out se.osman.todocli.TestRunner
+```
+
+The runner prints every test and exits with status 1 if anything fails, so it
+can be used in a CI pipeline.
+
+## Project structure
+
+```text
+src/main/java/se/osman/todocli/
+  Task, Priority          domain model
+  TaskRepository          in-memory storage + file persistence
+  TaskService             application logic (add, edit, filter, sort)
+  CommandParser, Command  parsing of input lines
+  StatsCalculator         statistics
+  ConsoleUi, TodoApp      console front end and entry point
+src/test/java/se/osman/todocli/
+  Assert, TestRunner      tiny test framework
+  *Test                   tests
+```
